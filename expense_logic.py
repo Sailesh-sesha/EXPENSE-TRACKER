@@ -1,30 +1,10 @@
-"""
-This module contains the exact database logic that used to live inside the
-Tkinter screens (expense_insert.py, expense_delete.py, update.py,
-expense_summary.py). None of the queries, conditions, or business rules were
-changed - only the GUI (Toplevel windows, Entry widgets, messagebox popups)
-was stripped out, since that part is now handled by Streamlit widgets in
-app.py.
-"""
+
 
 from db import get_connection
 
 
 def add_or_update_expense(cust_id, category, amount):
-    """
-    Mirrors add_expense() from expense_insert.py.
-
-    Looks up an existing expense row for this customer/category. If one
-    exists, it is updated (respecting the existing limit) - identical to
-    the original logic. If none exists, "new_category" is returned so the
-    caller (app.py) can ask for an optional limit, exactly like the
-    original code opened a second Toplevel window to ask for the limit.
-
-    Returns one of:
-        ("updated", message)
-        ("limit_reached", message)
-        ("new_category", None)
-    """
+   
     connection = get_connection()
     cursor = connection.cursor()
 
@@ -61,10 +41,7 @@ def add_or_update_expense(cust_id, category, amount):
 
 
 def save_new_expense(cust_id, category, amount, date, limit_value):
-    """
-    Mirrors the save() function that used to live inside the "Expense
-    Limit" Toplevel window in expense_insert.py.
-    """
+    
     connection = get_connection()
     cursor = connection.cursor()
 
@@ -84,9 +61,7 @@ def save_new_expense(cust_id, category, amount, date, limit_value):
 
 
 def delete_expense(cust_id, expense_name):
-    """
-    Mirrors delete() from expense_delete.py exactly.
-    """
+   
     connection = get_connection()
     cursor = connection.cursor()
 
@@ -110,9 +85,7 @@ def delete_expense(cust_id, expense_name):
 
 
 def update_expense_amount(cust_id, expense_name, amount):
-    """
-    Mirrors the update() function from update.py exactly.
-    """
+    
     connection = get_connection()
     cursor = connection.cursor()
 
@@ -157,11 +130,7 @@ def update_expense_amount(cust_id, expense_name, amount):
 
 
 def get_expenses(cust_id):
-    """
-    Mirrors the SELECT used inside summary() from expense_summary.py exactly.
-    Returns the raw rows: (expense_id, customer_id, category, amount,
-    limit_expense, date).
-    """
+    
     connection = get_connection()
     cursor = connection.cursor()
 
